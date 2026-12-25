@@ -18,6 +18,7 @@ def _words(text: str) -> set[str]:
 def search(
     query: str,
     *,
+    brand: str | None = None,
     limit: int = 20,
     products: Sequence[Product] | None = None,
 ) -> list[Product]:
@@ -25,6 +26,9 @@ def search(
 
     A product's score is how many query words appear in its name, brand or
     category. Ties are broken by lower price, then by id, so results are stable.
+
+    If brand is given, only that brand's products are returned (case-insensitive).
+    A missing or blank brand means no filter, so every matching product is returned.
     """
     if not isinstance(query, str):
         raise TypeError("query must be a string")
@@ -35,9 +39,13 @@ def search(
     if not terms:
         return []
 
+    wanted_brand = brand.strip().lower() if brand else ""
+
     catalog = products if products is not None else load_products()
     scored: list[tuple[int, Product]] = []
     for product in catalog:
+        if wanted_brand and product.brand.lower() != wanted_brand:
+            continue
         score = len(terms & _words(f"{product.name} {product.brand} {product.category}"))
         if score:
             scored.append((score, product))

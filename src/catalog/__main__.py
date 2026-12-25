@@ -10,11 +10,12 @@ from catalog.search import search
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="catalog", description="Search the product catalog.")
     parser.add_argument("query", help='what to search for, e.g. "running shoes"')
+    parser.add_argument("--brand", help="only show this brand, e.g. Nike")
     parser.add_argument("--limit", type=int, default=20, help="maximum results (1-100)")
     args = parser.parse_args(argv)
 
     try:
-        results = search(args.query, limit=args.limit)
+        results = search(args.query, brand=args.brand, limit=args.limit)
     except ValueError as exc:
         parser.error(str(exc))
 

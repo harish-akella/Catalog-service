@@ -50,5 +50,27 @@ def test_rejects_non_string_query():
         search(None, products=SAMPLE)  # type: ignore[arg-type]
 
 
+def test_brand_filter_keeps_only_that_brand():
+    results = search("shoes", brand="Adidas", products=SAMPLE)
+    assert {p.brand for p in results} == {"Adidas"}
+    assert len(results) == 2
+
+
+def test_brand_filter_is_case_insensitive():
+    assert search("shoes", brand="nike", products=SAMPLE) == search(
+        "shoes", brand="NIKE", products=SAMPLE
+    )
+
+
+@pytest.mark.parametrize("no_brand", [None, "", "   "])
+def test_empty_brand_returns_all_results(no_brand):
+    # Review question on the PR: "What if brand is empty?" -> show everything.
+    assert search("shoes", brand=no_brand, products=SAMPLE) == search("shoes", products=SAMPLE)
+
+
+def test_unknown_brand_returns_nothing():
+    assert search("shoes", brand="Reebok", products=SAMPLE) == []
+
+
 def test_bundled_catalog_loads():
     assert len(load_products()) > 0

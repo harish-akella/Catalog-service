@@ -1,0 +1,14 @@
+[
+  {"id": "p001", "name": "Pegasus 41", "brand": "Nike", "category": "Running shoes", "price": 11895},
+  {"id": "p002", "name": "Vomero 18", "brand": "Nike", "category": "Running shoes", "price": 13295},
+  {"id": "p003", "name": "Revolution 7", "brand": "Nike", "category": "Running shoes", "price": 3695},
+  {"id": "p004", "name": "Ultraboost Light", "brand": "Adidas", "category": "Running shoes", "price": 16999},
+  {"id": "p005", "name": "Duramo SL", "brand": "Adidas", "category": "Running shoes", "price": 4599},
+  {"id": "p006", "name": "Gel-Kayano 31", "brand": "Asics", "category": "Running shoes", "price": 15999},
+  {"id": "p007", "name": "Gel-Contend 9", "brand": "Asics", "category": "Running shoes", "price": 4299},
+  {"id": "p008", "name": "Dri-FIT running t-shirt", "brand": "Nike", "category": "Sportswear", "price": 1995},
+  {"id": "p009", "name": "Own the Run shorts", "brand": "Adidas", "category": "Sportswear", "price": 2299},
+  {"id": "p010", "name": "Court Vision Low", "brand": "Nike", "category": "Casual shoes", "price": 5695},
+  {"id": "p011", "name": "Stan Smith", "brand": "Adidas", "category": "Casual shoes", "price": 8999},
+  {"id": "p012", "name": "Running socks (3 pairs)", "brand": "Puma", "category": "Accessories", "price": 699}
+]
